@@ -10,6 +10,7 @@ import edu.curso.View.AtendimentoView;
 import edu.curso.View.MedicoView;
 import edu.curso.View.PacienteView;
 import edu.curso.View.inicialView;
+import edu.curso.View.RelatorioView;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -49,6 +50,7 @@ public class App extends Application {
                 AtendimentoView atendView = new AtendimentoView();
                 PacienteView pacienteView = new PacienteView();
                 MedicoView medicoView = new MedicoView();
+                RelatorioView relatorioView = new RelatorioView();
                 BorderPane pai = new BorderPane();
 
                 // ===================== cabecalho ==========================
@@ -79,6 +81,8 @@ public class App extends Application {
                 BorderPane.setMargin(title, new Insets(0, 20, 0, 0));
                 BorderPane.setAlignment(title, Pos.CENTER_RIGHT);
 
+                
+
                 // ==================== FIM cabecalho ======================
                 pai.setTop(cabecalho);
                 // ======================= DRAWER ===========================
@@ -92,6 +96,8 @@ public class App extends Application {
                 FontIcon pacienteIcon = new FontIcon("fas-users");
                 FontIcon medicoIcon = new FontIcon("fas-user-md");
                 FontIcon inicioIcon = new FontIcon("fas-home");
+                FontIcon relatorioIcon = new FontIcon("fas-chart-bar");
+                Label txtDrawerRelatorio = new Label("Relatorios");
                 Label txtDrawerAtendimentos = new Label("Atendimentos");
                 Label txtInicio = new Label("Inicio");
                 Label txtDrawerMedico = new Label("Medicos");
@@ -118,6 +124,15 @@ public class App extends Application {
 
                 inicioIcon.setIconSize(14);
                 inicioIcon.setIconColor(Color.web("#FFFFFF"));
+
+                relatorioIcon.setIconSize(14);
+                relatorioIcon.setIconColor(Color.web("#FFFFFF"));
+
+                txtDrawerRelatorio.setStyle(
+                "-fx-font-family: Arial;" +
+                "-fx-font-size: 18px;" +
+                "-fx-text-fill: #FFFFFF;"
+                );
 
                 txtInicio.setStyle("-fx-font-style: Arial;" + "-fx-font-size: 18px;" + "-fx-text-fill: #FFFFFF");
 
@@ -146,6 +161,9 @@ public class App extends Application {
                 gridPane.add(atendimentoIcon, 0, 3);
                 gridPane.add(txtDrawerAtendimentos, 1, 3);
 
+                gridPane.add(relatorioIcon, 0, 4);
+                gridPane.add(txtDrawerRelatorio, 1, 4);
+
                 txtDrawerAtendimentos.setOnMouseClicked(event -> {
                         pai.setCenter(atendView.centralPane());
                 });
@@ -161,6 +179,10 @@ public class App extends Application {
                 txtInicio.setOnMouseClicked(event -> {
                         pai.setCenter(null);
                         pai.setCenter(inicialView.centralPane(pai));
+                });
+
+                txtDrawerRelatorio.setOnMouseClicked(event -> {
+                        pai.setCenter(relatorioView.centralPane());
                 });
 
                 vbox.getChildren().add(drawer);
